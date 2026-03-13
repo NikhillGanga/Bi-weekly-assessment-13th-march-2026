@@ -1,0 +1,39 @@
+<!DOCTYPE struts PUBLIC
+ "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN"
+ "http://struts.apache.org/dtds/struts-2.5.dtd">
+
+<struts>
+
+    <constant name="struts.devMode" value="true"/>
+    <constant name="struts.objectFactory" value="spring"/>
+
+    <package name="default" namespace="/" extends="struts-default">
+
+        <!-- employee list -->
+        <action name="employees" class="com.enterprise.action.EmployeeAction">
+            <result>/employee-list.jsp</result>
+        </action>
+
+        <!-- default page -->
+        <action name="">
+            <result type="redirect">addEmployeePage</result>
+        </action>
+
+        <!-- open add employee page -->
+        <action name="addEmployeePage" class="com.enterprise.action.EmployeeAction" >
+            <result>/addEmployee.jsp</result>
+        </action>
+
+        <!-- submit employee -->
+        <action name="addEmployee"
+                class="com.enterprise.action.EmployeeAction"
+                method="addEmployee">
+
+            <result name="success" type="redirectAction">addEmployeePage</result>
+            <result name="input">/addEmployee.jsp</result>
+
+        </action>
+
+    </package>
+
+</struts>
